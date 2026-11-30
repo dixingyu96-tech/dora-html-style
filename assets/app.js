@@ -26,9 +26,10 @@ function card(th){
 }
 function styleGuide(theme){
  const colors=palettes(theme).map(color=>`<span><i style="--swatch:${color}"></i>${color}</span>`).join('');
- const seriesColors=theme.chartPalette.map((color,index)=>`<span><i style="--swatch:${color}"></i>${index+1} · ${color}</span>`).join('');
- const colorRules='按业务类别或系列键依次分配颜色，同一类别在趋势、对比、构成图和筛选前后保持同色。单系列默认用第一色。连续量用同色明度梯度，正负值与告警按业务含义单独编码。系列较多或色相接近时用线型、点形和直接标签辅助识别。';
- const prompt=publishedPrompts[theme.id].replace('\n\n交付',`\n\n图表序列色（${appearanceOf(theme)}主题）\nECharts 分类调色板按顺序设置为 option.color = ${JSON.stringify(theme.chartPalette)}。\n${theme.chartPaletteNote}\n${colorRules}\n\n交付`);
+ const palette=ChartView.seriesPalette(theme);
+ const seriesColors=palette.map((color,index)=>`<span><i style="--swatch:${color}"></i>${index+1} · ${color}</span>`).join('');
+ const colorRules='仅在图表没有指定用途色时按默认序列为类别分配颜色，并按类别键保持跨图一致。主线、焦点、比较基准、连续量和正负状态优先遵循各自的视觉规则。遇到重复或接近的颜色，用不同点形、线型、纹理或直接标签区分。';
+ const prompt=publishedPrompts[theme.id].replace('\n\n交付',`\n\n图表序列色（${appearanceOf(theme)}主题）\nECharts 分类调色板按顺序设置为 option.color = ${JSON.stringify(palette)}。\n${theme.chartPaletteNote}\n${colorRules}\n\n交付`);
  return `<section class="panel prompt-panel" aria-label="风格说明与提示词">
    <h2>风格说明</h2>
    <p class="theme-overview">${escapeHTML(theme.overview+'。')}</p>

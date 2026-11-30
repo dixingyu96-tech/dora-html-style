@@ -1,12 +1,16 @@
 // The complete Apache ECharts build is bundled alongside the site for offline use.
 const ChartView = (() => {
   const registered=new Set();
+  function seriesPalette(theme){
+    const tokens=theme.t;
+    return [tokens.accent,tokens['accent-2'],tokens['accent-3'],tokens['text-2'],tokens.good,tokens.bad];
+  }
   function register(theme){
     if(registered.has(theme.id))return;
     const t=theme.t, ink=t['text-1'], muted=t['text-2'];
     const axis={axisLine:{lineStyle:{color:muted}},axisLabel:{color:muted,hideOverlap:true},splitLine:{lineStyle:{color:t.border}},nameTextStyle:{color:muted}};
     echarts.registerTheme(theme.id,{
-      color:[t.accent,t['accent-2'],t['accent-3'],muted,t.good,t.bad],
+      color:seriesPalette(theme),
       textStyle:{color:ink,fontFamily:t['font-sans'].replace(/'/g,'')},
       title:{textStyle:{color:ink}},legend:{textStyle:{color:ink}},
       categoryAxis:axis,valueAxis:axis,timeAxis:axis,logAxis:axis,
@@ -223,5 +227,5 @@ const ChartView = (() => {
     if(c.state.time===null&&['line','steps','combo','cumulative','area'].includes(spec.trend))return [caption+' · 期间走势',timeline(c)];
     return [caption+' · '+spec.dimension+'对比',{grid,xAxis:{type:'value'},yAxis:{type:'category',inverse:true,data:selected.map(p=>p.name)},series:[{type:'bar',name:spec.metric,data,barMaxWidth:40}]}];
   }
-  return {draw,grid,timeline,activation,business};
+  return {draw,grid,timeline,activation,business,seriesPalette};
 })();
