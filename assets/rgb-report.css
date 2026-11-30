@@ -1,0 +1,76 @@
+#live-dashboard[data-theme=chromatic-aberration-rgb-split] {
+  --gutter:clamp(14px,3.5cqi,48px);
+  padding:0;border:1px solid #343549;border-radius:2px;background:#0a0c16;
+}
+.demo-content[data-report=chromatic-aberration-rgb-split] {
+  background:radial-gradient(ellipse at top right,#1b1b36,transparent 450px),#0a0c16;
+}
+.dash-workbench .demo-content>.rgb-mast {
+  padding:clamp(22px,3.8cqi,54px) var(--gutter) clamp(16px,2cqi,30px);
+  gap:clamp(10px,1.4cqi,19px);justify-items:start;overflow:hidden;
+}
+.rgb-mast::before {
+  content:"";position:absolute;inset:0 -2% 0 35%;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 3px,#0506137a 3px 4px),
+    radial-gradient(ellipse 68% 160% at 88% 149%,transparent 62%,#e43e5f55 68%,#ff547aa8 69%,#30173d 71%,#76e8faab 74%,#344cb18c 75%,transparent 80%),
+    radial-gradient(ellipse 65% 133% at 99% 145%,transparent 91%,#9751d766 96%,transparent);
+  mask-image:linear-gradient(100deg,transparent,#000 44%),linear-gradient(to bottom,#000 45%,transparent);
+  mask-composite:intersect;
+}
+.rgb-mast>small {font:650 12px/1.6 var(--font-mono);color:var(--accent-2);letter-spacing:.12em}
+.dash-workbench .demo-content>.rgb-mast h2 {
+  --offset:clamp(1px,.32cqi,4px);display:flex;align-items:center;gap:.23em;
+  margin:0;transform:none;font:900 clamp(29px,6.3cqi,83px)/1.18 var(--font-sans);
+  letter-spacing:-.045em;color:#fbfbff;
+}
+.rgb-mast h2 i {
+  width:.47em;height:.52em;flex:none;display:block;
+  background:linear-gradient(90deg,#ff5572 0 20%,#f4f7fb 20% 72%,#52e3ed 72%);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.rgb-mast h2 span {position:relative;text-shadow:calc(-1 * var(--offset)) 0 #ff375d,var(--offset) 1px #30e4eb}
+.rgb-mast h2 b {
+  position:absolute;inset:0;pointer-events:none;font:inherit;
+  clip-path:inset(53% 0 38%);transform:translateX(calc(var(--offset) * 1.6));
+}
+.rgb-mast .dash-toolbar select {background:#181c2b;color:#edf4ff;border:1px solid #52677b;min-height:36px}
+.demo-content[data-report=chromatic-aberration-rgb-split]>.demo-column {padding:8px var(--gutter) var(--gutter)}
+.rgb-console {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.44fr);align-items:stretch;gap:clamp(15px,2.2cqi,30px)}
+.rgb-levels {min-width:0;align-self:center}
+.demo-content[data-report=chromatic-aberration-rgb-split] .dash-card {
+  background:#141824;border:1px solid #30374b;border-radius:2px;box-shadow:none;
+}
+.rgb-levels .summary-replays {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 0 13px;
+}
+.summary-replays h3 {font-size:16px;margin:0}
+.summary-replays strong {font:650 clamp(35px,4.5cqi,64px)/1.1 var(--font-mono);letter-spacing:-.07em;white-space:nowrap}
+.summary-replays small {font:500 14px var(--font-sans);margin-left:5px}
+.summary-replays span {flex-basis:100%;font-size:12px;color:var(--text-2)}
+.demo-content[data-report=chromatic-aberration-rgb-split] .rgb-levels .dash-compare {padding:12px 0 0;background:transparent;border:0}
+.replay-meters {display:grid;gap:3px}
+.replay-meters button {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;
+  min-height:44px;padding:4px 7px;background:#161a28;border:1px solid transparent;color:var(--text-1);
+}
+.replay-meters i {height:12px;position:relative;background:#252c40}
+.replay-meters i::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--level);background:var(--meter,var(--accent));
+  mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 6px);
+}
+.replay-meters [data-group="1"] {--meter:var(--accent-2)}
+.replay-meters [data-group="2"] {--meter:var(--accent-3)}
+.replay-meters b {font:600 13px/1.5 var(--font-mono)}
+.replay-meters button:is(:hover,[aria-pressed=true]) {border-color:var(--meter,var(--accent))}
+.rgb-console .dash-timeline {display:flex;flex-direction:column}
+.rgb-console .ec-trend {flex:1;min-height:152px}
+.demo-content[data-report=chromatic-aberration-rgb-split] .dash-records th {background:#242c40;color:var(--text-1)}
+.demo-content[data-report=chromatic-aberration-rgb-split] .dash-records td:last-child {font-variant-numeric:tabular-nums}
+@container (max-width:640px) {
+  .rgb-console {grid-template-columns:minmax(0,1fr)}
+  .rgb-console .ec-trend {flex:none}
+  .rgb-mast::before {left:58%;opacity:.55}
+  .rgb-mast .dash-toolbar select {min-height:44px}
+}

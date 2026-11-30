@@ -1,0 +1,64 @@
+.dash-workbench:has(>.demo-content[data-report=sunset]) {
+  padding:0;border:0;border-radius:var(--radius-lg);background:var(--bg);
+  box-shadow:0 0 0 1px var(--border);overflow:clip;
+}
+.demo-content[data-report=sunset] {
+  --inset:clamp(14px,3.4cqi,44px);
+  --title-size:clamp(31px,5.4cqi,68px);
+}
+.dash-workbench .demo-content[data-report=sunset]>header {
+  padding:clamp(24px,5cqi,64px) var(--inset);gap:12px;
+  background:#ffddb6 linear-gradient(90deg,#ffead6 1%,#ffe6cce8 28%,#ffe4cb9c 53%,transparent 75%);
+  background-image:linear-gradient(90deg,#ffead6 1%,#ffe6cce8 28%,#ffe4cb9c 53%,transparent 75%),url("sunset-lake.webp");
+  background-size:cover;background-position:center,center 65%;
+}
+.demo-content[data-report=sunset]>header .dash-heading small {font:650 13px/1.6 var(--font-sans);letter-spacing:.1em;color:#71391e}
+.dash-workbench .demo-content[data-report=sunset]>header h2 {color:#452316;font-weight:780;letter-spacing:-.045em}
+.dash-workbench .demo-content[data-report=sunset]>header .dash-description {color:#4b291b;line-height:1.75}
+.demo-content[data-report=sunset]>.dash-toolbar {
+  padding:12px var(--inset);background:#fff9f0;border-bottom:1px solid var(--border);margin:0;
+}
+.demo-content[data-report=sunset]>.demo-column {padding:clamp(14px,2.4cqi,30px) var(--inset) var(--inset)}
+.demo-content[data-report=sunset] .summary-spending {
+  display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0;align-items:center;
+  border:0;border-radius:var(--radius);background:linear-gradient(110deg,#ffe5c0,#ffecdc 57%,#fae5dc);
+  padding:clamp(14px,2.5cqi,28px);color:var(--text-1);
+}
+.summary-spending>div {min-width:0;padding-inline:clamp(8px,2.5vw,32px)}
+.summary-spending>div:first-child {padding-inline-start:0}
+.summary-spending>div+div {border-inline-start:1px solid #98582d49}
+.summary-spending span,.summary-spending p {font-size:13px;color:#6b4630}
+.summary-spending strong {display:block;margin:5px 0;font:700 clamp(24px,3.4cqi,45px)/1.15 var(--font-sans);letter-spacing:-.04em;color:#65341d;font-variant-numeric:tabular-nums}
+.summary-spending small {font:600 14px var(--font-sans)}
+.summary-spending p {margin:0}
+.sunset-charts {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:var(--section-gap)}
+.demo-content[data-report=sunset] .dash-card {
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(15px,2cqi,26px);box-shadow:0 5px 20px #a4561710;
+}
+.demo-content[data-report=sunset] .dash-card h3 {font-weight:700;color:#542d1b}
+.sunset-charts .dash-compare>.dash-comparison {margin:0}
+.sunset-categories {display:grid;gap:4px}
+.sunset-categories button {display:grid;grid-template-columns:minmax(0,1fr) auto 6ch;align-items:baseline;gap:6px 10px;text-align:left;color:var(--text-1);border:1px solid transparent;border-radius:7px;padding:7px 6px;background:transparent;font-variant-numeric:tabular-nums}
+.sunset-categories button span:last-of-type {color:var(--text-2);text-align:right}
+.sunset-categories button i {grid-column:1/-1;height:6px;border-radius:6px;background:linear-gradient(to right,var(--fill) var(--share),#f5ede5 var(--share))}
+.sunset-categories button:hover,.sunset-categories button[aria-pressed=true] {background:var(--bg-soft);border-color:var(--border-strong)}
+.demo-content[data-report=sunset] .ec-trend {height:clamp(155px,36cqi,210px)}
+.demo-content[data-report=sunset] .period-picks {gap:4px}
+.demo-content[data-report=sunset] .period-picks button {border-radius:12px;padding:4px 8px}
+.demo-content[data-report=sunset] .dash-records tbody tr:nth-child(even) {background:#fffaf5}
+.demo-content[data-report=sunset] .dash-table-scroll {border-radius:9px}
+.demo-content[data-report=sunset] .analysis-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+@container(max-width:780px) {
+  .sunset-charts {grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:540px) {
+  .dash-workbench .demo-content[data-report=sunset]>header {
+    background-position:center,76% center;background-size:cover;
+    background-image:linear-gradient(90deg,#ffead6f5,#ffe5cce3 55%,#ffe4cb59),url("sunset-lake.webp");
+  }
+  .demo-content[data-report=sunset] .summary-spending {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .summary-spending>div:first-child {grid-column:1/-1;padding:0 0 10px;border-bottom:1px solid #98582d49}
+  .summary-spending>div:nth-child(2) {border-inline-start:0;padding-inline-start:0}
+  .summary-spending>div {padding-inline-end:0}
+}

@@ -1,0 +1,91 @@
+:is(.summary-record,.summary-festival,.summary-broadcast) h3 {font-size:19px;margin:8px 0 4px}
+:is(.summary-profit,.summary-record,.summary-review,.summary-festival,.summary-broadcast) strong {
+  display:block;font:680 clamp(32px,7vw,70px)/1.05 var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-.045em;
+}
+:is(.summary-profit,.summary-record,.summary-review,.summary-festival,.summary-broadcast) small {margin-left:5px;font:500 13px/1.4 var(--font-sans);letter-spacing:0}
+:is(.summary-profit,.summary-record,.summary-review,.summary-festival,.summary-broadcast) span {font-size:13px}
+:is(.summary-broadcast,.summary-festival,.summary-review) p {margin:10px 0 0;color:var(--text-2);font-size:13px}
+.festival-progress,.studio-review,.tv-receiver,.record-sleeve,.profit-bridge {display:grid;gap:var(--section-gap);align-items:start;min-width:0}
+.festival-progress {grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr);align-items:center;position:relative;overflow:hidden;border-radius:20px;border:1px solid #ded9ed;background:white;padding:clamp(15px,2.3cqi,32px);box-shadow:0 7px 26px #744ead12}
+.festival-progress::before {content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--grad);background-size:200% 100%;animation:festival-flow 12s linear infinite}
+@keyframes festival-flow {to {background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.festival-progress::before{animation:none}}
+.summary-festival strong {color:#763289}
+.festival-progress .ec-trend {height:clamp(140px,28cqi,210px)}
+
+.demo-content[data-report=rose-pine] {background:radial-gradient(ellipse at 105% 16%,#30263c,transparent 38%),var(--bg)}
+.dash-workbench .demo-content[data-report=rose-pine]>header {background:linear-gradient(110deg,#211d30,#312735)}
+.dash-workbench .demo-content[data-report=rose-pine] h2 {color:var(--accent);font:520 clamp(32px,5.5cqi,68px)/1.17 Georgia,"Songti SC",SimSun,serif}
+.demo-content[data-report=rose-pine] .summary-review {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid var(--border-strong);border-radius:0;padding:0 0 16px}
+.summary-review strong {color:var(--accent);font-size:clamp(29px,4cqi,53px);margin-top:5px}
+.summary-review>div:nth-child(2) strong {color:var(--accent-3)}
+.studio-review {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.demo-content[data-report=rose-pine] .dash-card {border-color:var(--border);background:#242133;border-radius:14px;box-shadow:none}
+.studio-review .dash-compare {--graph-ink:var(--accent-3)}
+.studio-review .dash-timeline {--graph-ink:var(--accent)}
+.studio-review .dash-trend,.studio-review .analysis-graphic {max-height:195px}
+.demo-content[data-report=rose-pine] .dash-process {background:#201d2d}
+.demo-content[data-report=rose-pine] .dash-records th {background:#332d42;color:#e0def4}
+
+.demo-content[data-report=retro-tv] {background:radial-gradient(ellipse at 48% 10%,#fcf3da,#eee1c2 72%,#e7d4ae)}
+.dash-workbench .demo-content[data-report=retro-tv]>header {background:repeating-linear-gradient(0deg,#603b1b09 0 1px,transparent 1px 4px);border:0}
+.demo-content[data-report=retro-tv]>header::after {content:"";position:absolute;inset:19% var(--inset) 17% auto;width:18%;background:repeating-linear-gradient(0deg,#7451324d 0 2px,#fcf2db 3px 5px,transparent 6px 9px);border-radius:12px;z-index:-1}
+.dash-workbench .demo-content[data-report=retro-tv] h2 {color:#9d341d;font:800 clamp(33px,5.6cqi,74px)/1.12 Georgia,"Songti SC",SimSun,serif}
+.tv-receiver {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:clamp(10px,1.6cqi,22px);background:#d9c39d;border:2px solid #94754f;border-radius:24px;box-shadow:inset 0 2px 0 #fff5df,0 5px 0 #b59b74;align-items:stretch}
+.demo-content[data-report=retro-tv] .tv-receiver .dash-timeline {border:5px solid #6a5542;border-radius:22px / 29px;justify-content:center;padding:clamp(10px,1.6cqi,22px);background:repeating-linear-gradient(0deg,#2f241c 0 3px,#392c21 4px 5px);box-shadow:inset 0 0 24px #160e08;color:#ffe1ae}
+.tv-receiver .dash-timeline .dash-caption {color:#ead5b6}
+.tv-programmes {display:grid;align-content:start;gap:12px;min-width:0}
+.demo-content[data-report=retro-tv] .tv-programmes :is(.dash-card,.dash-kpis) {background:#f9efd9;border:1px solid #a78a68;border-radius:9px;box-shadow:none;padding:clamp(10px,1.4cqi,16px)}
+.summary-broadcast strong {font:700 clamp(31px,9cqi,54px)/1.1 var(--mono);color:#7d3917}
+.tv-programmes .analysis-list button {border:0;border-bottom:1px solid #cebaa0;padding:7px 2px}
+.tv-programmes .analysis-list em {color:#98452c;font-weight:700}
+.demo-content[data-report=retro-tv] .dash-records th {background:#4a3425;color:#fff0d3}
+
+.demo-content[data-report=vaporwave] {background:radial-gradient(ellipse at 85% 15%,#47205f,transparent 32%),#1a0938}
+.dash-workbench .demo-content[data-report=vaporwave]>header {background:linear-gradient(135deg,#241044 10%,#46235f 66%,#823965);border-bottom:2px solid #ff6ec7}
+.demo-content[data-report=vaporwave]>header::before {content:"";position:absolute;z-index:-1;bottom:-72%;right:-5%;height:160%;width:56%;transform:perspective(190px) rotateX(57deg);background:linear-gradient(#65dfe766 1px,transparent 1px),linear-gradient(90deg,#65dfe766 1px,transparent 1px);background-size:30px 24px}
+.demo-content[data-report=vaporwave]>header::after {content:"";position:absolute;z-index:-1;width:clamp(85px,17cqi,210px);aspect-ratio:1;right:9%;top:10%;border-radius:50%;background:linear-gradient(#ffd08a,#fb91c8 50%,#c453cb);mask-image:linear-gradient(#000 42%,transparent 42%),repeating-linear-gradient(#000 0 6%,transparent 6% 9%);opacity:.85}
+.dash-workbench .demo-content[data-report=vaporwave] h2 {width:fit-content;font-weight:760;letter-spacing:.04em;text-shadow:none;background:linear-gradient(100deg,#ffc0e6,#e9c6ff,#8cf8ff);background-clip:text;color:transparent}
+.record-sleeve {grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:stretch}
+.demo-content[data-report=vaporwave] .summary-record {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:start;justify-content:end;min-height:185px;border-radius:5px 19px 5px 5px;background:#34184e;border:1px solid #af6eae}
+.summary-record::after {content:"";position:absolute;z-index:-1;width:46%;aspect-ratio:1;right:-14%;top:-12%;border-radius:50%;background:repeating-radial-gradient(circle,#8c639a 0 1px,#21152f 2px 5px);opacity:.6}
+.summary-record h3 {font-size:clamp(21px,6cqi,40px);color:#ffbef0}
+.summary-record strong {font-size:clamp(34px,11cqi,62px)}
+.demo-content[data-report=vaporwave] .dash-card {border-radius:10px;background:#291540;border-color:#684777}
+.record-sleeve .analysis-list button {border:0;border-bottom:1px solid #6e4a85;padding:8px 6px}
+.record-sleeve .analysis-list em {color:#88f7ff}
+.record-sleeve .analysis-list button[aria-pressed=true] {border-left:3px solid var(--accent-2)}
+.demo-content[data-report=vaporwave] .dash-records th {background:#39224d;color:#fce7ff}
+
+.demo-content[data-report=corporate-clean] {background:white}
+.dash-workbench .demo-content[data-report=corporate-clean]>header {border-top:5px solid var(--accent);background:linear-gradient(90deg,white 55%,#f3f6fa);color:var(--accent)}
+.dash-workbench .demo-content[data-report=corporate-clean] h2 {font-size:clamp(30px,4.1cqi,54px);font-weight:700}
+.demo-content[data-report=corporate-clean]>header .dash-heading small {color:#245698;letter-spacing:.06em}
+.demo-content[data-report=corporate-clean]>header::after {content:"";width:56px;height:3px;background:var(--accent)}
+.demo-content[data-report=corporate-clean] .summary-profit {display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;padding:16px 0;border:0;border-bottom:1px solid var(--border-strong);border-radius:0;box-shadow:none}
+.summary-profit>div+div {padding-inline-start:18px;border-inline-start:1px solid var(--border)}
+.summary-profit strong {font-size:clamp(28px,3.6cqi,48px);margin-top:5px}
+.summary-profit>div:last-child strong {color:#a83736}
+.profit-bridge {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
+.demo-content[data-report=corporate-clean] .dash-card {box-shadow:none;border:1px solid #d6dee6;border-radius:5px}
+.division-accounts {display:grid;gap:6px}
+.division-accounts button {display:grid;align-items:center;gap:8px;grid-template-columns:3em minmax(0,1fr) auto;text-align:left;border:1px solid transparent;padding:9px 4px;color:inherit}
+.division-accounts i {position:relative;height:14px;background:#f0f4f8}
+.division-accounts i::before {content:"";position:absolute;left:var(--zero);inset-block:-3px;border-left:1px solid #637485}
+.division-accounts i::after {content:"";position:absolute;left:var(--start);width:var(--length);inset-block:0;background:var(--ink)}
+.division-accounts strong {min-width:6em;text-align:right;font-variant-numeric:tabular-nums}
+.demo-content[data-report=corporate-clean] .dash-records th {background:#eaf0f6;color:#182f47}
+.demo-content[data-report=corporate-clean] .dash-records tbody tr:nth-child(even) {background:#f7f9fb}
+@container(max-width:660px){
+  .festival-progress,.studio-review,.tv-receiver,.record-sleeve,.profit-bridge {grid-template-columns:minmax(0,1fr)}
+  .demo-content[data-report=vaporwave]>header::after {opacity:.25}
+  .demo-content[data-report=retro-tv]>header::after {opacity:.22}
+  .dash-workbench .demo-content[data-report=retro-tv] h2 {text-wrap:balance}
+  .demo-content[data-report=rose-pine] .summary-review {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-review p {grid-column:1/-1;margin:0}
+  .summary-review p br {display:none}
+  .summary-record {min-height:0!important}
+  .demo-content[data-report=corporate-clean] .summary-profit {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-profit>div:first-child {grid-column:1/-1}
+  .summary-profit>div:nth-child(2) {padding:0;border:0}
+}

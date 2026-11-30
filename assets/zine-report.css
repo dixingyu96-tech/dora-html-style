@@ -1,0 +1,109 @@
+#live-dashboard[data-theme=gen-z-chaos-maximalism] {
+  --ink:#201636;
+  --pink:#ff8dd2;
+  --lime:#caff29;
+  --paper:#fff9ee;
+  --section-gap:clamp(14px,2cqi,28px);
+  padding:0;
+  border:1px solid var(--ink);
+  border-radius:0;
+  background:var(--pink);
+}
+.demo-content[data-report=gen-z-chaos-maximalism] {
+  --gutter:clamp(15px,3.4cqi,44px);
+  isolation:isolate;
+  background:radial-gradient(#20163626 .8px,transparent 1.2px) right top / 5px 5px;
+  padding:var(--gutter);
+}
+.dash-workbench .demo-content>.zine-mast {
+  display:grid;
+  justify-items:start;
+  gap:clamp(10px,1.5cqi,20px);
+  padding:0 0 clamp(20px,3cqi,40px);
+}
+.zine-mast::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  right:1%;top:-3%;
+  width:24%;height:65%;
+  background:url(ux-motifs/57.webp) center / cover;
+  clip-path:polygon(7% 13%,97% 0,100% 68%,91% 65%,92% 83%,30% 95%,28% 86%,0 100%);
+  transform:rotate(5deg);
+}
+.zine-mast>small {
+  display:inline-block;
+  padding:3px 10px;
+  background:var(--paper);
+  font:700 12px/1.5 var(--font-mono);
+  transform:rotate(-2deg);
+}
+.dash-workbench .demo-content>.zine-mast h2 {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  margin:0;
+  padding:.08em 0 .1em;
+  font:1000 clamp(32px,7.8cqi,96px)/1.14 var(--font-sans);
+  letter-spacing:-.085em;
+}
+.zine-mast h2>* {display:inline-block;white-space:nowrap}
+.zine-mast h2 span:first-child {transform:rotate(-5deg);text-shadow:2px 2px var(--paper)}
+.zine-mast h2 span:nth-child(2) {
+  position:relative;padding:0 .12em .05em .06em;
+  color:var(--paper);background:var(--ink);transform:rotate(3deg);
+}
+.zine-mast h2 em {
+  margin-left:.06em;color:var(--lime);font-style:normal;
+  -webkit-text-stroke:1.3px var(--ink);
+  text-shadow:2px 3px var(--ink);transform:rotate(-5deg) skewX(-8deg);
+}
+.dash-workbench .demo-content>.zine-mast>.dash-description {
+  background:var(--pink);color:var(--ink);font-weight:600;
+}
+.zine-mast .dash-toolbar {color:var(--ink);background:var(--pink)}
+.zine-mast .dash-toolbar select {background:var(--paper);border:1px solid var(--ink);font-weight:700}
+.zine-spread {
+  display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.45fr);
+  gap:var(--section-gap);align-items:stretch;
+}
+.zine-clippings {display:grid;gap:12px;min-width:0}
+.demo-content[data-report=gen-z-chaos-maximalism] .dash-card {
+  background:var(--paper);border:1px solid var(--ink);border-radius:0;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.zine-clippings .summary-shares {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:16px 20px 22px;
+  color:var(--ink);background:var(--lime);
+  clip-path:polygon(0 0,100% 0,100% 96%,91% 99%,86% 96%,72% 100%,60% 96%,52% 99%,43% 96%,33% 99%,25% 96%,12% 100%,0 96%);
+}
+.summary-shares span {font-size:12px}
+.summary-shares h3 {font-size:18px;margin:4px 0 0}
+.zine-clippings .summary-shares strong {font:900 clamp(36px,5.1cqi,70px)/1.1 var(--font-sans);letter-spacing:-.055em;white-space:nowrap}
+.summary-shares strong small {font:700 14px var(--font-sans);margin-left:6px}
+.zine-clippings .analysis-list {gap:5px}
+.zine-clippings .analysis-list button {
+  min-height:32px;border:1px solid var(--ink);background:#fbd4ee;
+  color:var(--ink);padding:3px 8px;
+}
+.zine-clippings .analysis-list button[data-group="1"] {background:#e0d5ff}
+.zine-clippings .analysis-list button[data-group="2"] {background:#e8f9b0}
+.zine-clippings .analysis-list button[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:-3px}
+.zine-clippings .analysis-list em {font-weight:800;color:inherit}
+.zine-spread .dash-timeline {position:relative;display:flex;flex-direction:column;justify-content:center}
+.zine-spread .dash-timeline::before {
+  content:"";position:absolute;top:-8px;right:8%;width:66px;height:18px;
+  transform:rotate(5deg);
+  background:repeating-linear-gradient(105deg,#e4c9ff 0 5px,#b598d9 5px 7px);
+}
+.zine-spread .ec-trend {flex:1;min-height:150px}
+.demo-content[data-report=gen-z-chaos-maximalism] .analysis-grid h3 {
+  display:table;padding:2px 8px;background:var(--ink);color:var(--paper);
+}
+.demo-content[data-report=gen-z-chaos-maximalism] .dash-records th {background:var(--ink);color:var(--paper)}
+@container (max-width:620px) {
+  .zine-mast::after {width:21%;height:40px;right:0;top:-6px}
+  .zine-spread {grid-template-columns:minmax(0,1fr)}
+  .zine-spread .ec-trend {flex:none}
+}

@@ -1,0 +1,74 @@
+#live-dashboard[data-theme=magazine-bold] {
+  padding:0;border:1px solid #b9af99;border-radius:0;background:var(--bg);
+}
+.demo-content[data-report=magazine] {
+  --font-display:"Playfair Display","Noto Serif SC","Songti SC","STSong",SimSun,Georgia,serif;
+  --inset:clamp(16px,3.3cqi,46px);--section-gap:clamp(18px,2.3cqi,32px);
+  background-image:radial-gradient(#61492613 .6px,transparent .85px);background-size:4px 5px;
+}
+.dash-workbench .demo-content[data-report=magazine]>header {
+  padding:clamp(24px,3.8cqi,50px) var(--inset) 18px;gap:14px;overflow:hidden;
+}
+.demo-content[data-report=magazine]>header::after {
+  content:"";pointer-events:none;position:absolute;z-index:-1;right:-6%;top:-75%;height:220%;width:29%;transform:rotate(21deg);
+  background:radial-gradient(ellipse closest-side at center,#282018 60%,transparent 95%) 0 0/4px 4px,var(--accent);
+  mask-image:radial-gradient(ellipse at 100% 52%,transparent 20%,#000 20.5% 32%,transparent 32.5% 40%,#000 40.5% 60%,transparent 60.5%);
+}
+.demo-content[data-report=magazine]>header .dash-heading small {
+  display:flex;align-items:center;gap:10px;color:#a53a0c;letter-spacing:.13em;font:700 13px/1.5 var(--font-sans);
+}
+.demo-content[data-report=magazine]>header .dash-heading small::before {content:"";width:44px;height:6px;background:var(--accent)}
+.dash-workbench .demo-content[data-report=magazine]>header h2 {
+  font:900 clamp(32px,8.3cqi,112px)/1.05 var(--font-display);letter-spacing:-.065em;margin:12px 0 0;text-wrap:balance;
+}
+.demo-content[data-report=magazine]>.dash-toolbar {
+  margin:0 var(--inset);padding:10px 0;border-top:4px solid var(--text-1);border-bottom:1px solid var(--text-1);
+}
+.demo-content[data-report=magazine]>.demo-column {padding:var(--section-gap) var(--inset) var(--inset)}
+.magazine-lead {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:var(--section-gap)}
+.demo-content[data-report=magazine] .dash-card {
+  background:transparent;border:0;border-top:2px solid var(--text-1);border-radius:0;padding:12px 0 0;box-shadow:none;
+}
+.demo-content[data-report=magazine] .dash-card h3 {font:800 clamp(20px,2.2cqi,30px)/1.25 var(--font-display);letter-spacing:-.025em}
+.demo-content[data-report=magazine] .summary-feature {
+  display:flex;align-items:start;justify-content:center;flex-direction:column;
+  background:var(--accent);border:1.5px solid var(--text-1);border-radius:0;padding:clamp(16px,2.6cqi,34px);
+}
+.summary-feature>span {font:650 12px/1.5 var(--font-sans)}
+.summary-feature h3 {margin:14px 0 2px;font:800 clamp(24px,8cqi,38px)/1.22 var(--font-display)}
+.summary-feature>strong {font:800 clamp(42px,19cqi,86px)/1.03 var(--font-display);letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums}
+.summary-feature strong small {font:650 13px var(--font-sans);margin-left:5px;letter-spacing:0}
+.summary-feature p {border-top:1px solid #20120880;margin:14px 0 0;padding-top:9px;font-size:13px}
+.demo-content[data-report=magazine] .ec-trend {height:clamp(140px,30cqi,205px)}
+.demo-content[data-report=magazine] .period-picks {justify-content:start;gap:4px}
+.demo-content[data-report=magazine] .period-picks button {min-height:28px;padding:3px 8px}
+.demo-content[data-report=magazine] .period-picks button[aria-pressed=true] {background:var(--text-1);color:var(--surface)}
+.demo-content[data-report=magazine] .analysis-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.demo-content[data-report=magazine] .analysis-list button {
+  grid-template-columns:auto minmax(0,1fr);padding:9px 12px;gap:4px 12px;color:var(--text-1);border:1px solid transparent;
+}
+.demo-content[data-report=magazine] .analysis-list button+button {border-inline-start:1px solid #a69b87}
+.demo-content[data-report=magazine] .analysis-list em {grid-row:span 2;color:#a83b11;font:italic 750 30px var(--font-display)}
+.demo-content[data-report=magazine] .analysis-list span {font:700 17px var(--font-display)}
+.demo-content[data-report=magazine] .analysis-list strong {font:600 13px var(--font-sans)}
+.demo-content[data-report=magazine] .analysis-list button[aria-pressed=true] {outline:2px solid var(--text-1);outline-offset:-2px;background:#f5d6c0}
+.demo-content[data-report=magazine] .analysis-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.demo-content[data-report=magazine] .analysis-grid h3 {font-size:18px}
+.demo-content[data-report=magazine] .dash-records th {background:var(--text-1);color:var(--surface)}
+.demo-content[data-report=magazine] .dash-records tbody tr:nth-child(even) {background:#ede6d7}
+@container (max-width:650px){
+  .magazine-lead {grid-template-columns:minmax(0,1fr)}
+  .demo-content[data-report=magazine]>header::after {opacity:.21;right:-12%}
+  .demo-content[data-report=magazine] .summary-feature {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+  .summary-feature>strong {grid-row:1/3;grid-column:2;font-size:clamp(32px,10cqi,48px)}
+  .summary-feature h3 {margin:0;font-size:23px}
+  .summary-feature p {grid-column:1/-1;margin:2px 0 0}
+  .demo-content[data-report=magazine] .analysis-list {grid-template-columns:minmax(0,1fr)}
+  .demo-content[data-report=magazine] .analysis-list button {grid-template-columns:auto 1fr auto}
+  .demo-content[data-report=magazine] .analysis-list button+button {border-inline-start:0;border-top:1px solid var(--border)}
+  .demo-content[data-report=magazine] .analysis-list em {grid-row:auto}
+}
+@container (max-width:360px){
+  .demo-content[data-report=magazine] .summary-feature {display:flex;align-items:start}
+  .summary-feature p {width:100%;margin-top:6px}
+}

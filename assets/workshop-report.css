@@ -1,0 +1,73 @@
+#live-dashboard[data-theme=anti-polish-raw-aesthetic] {
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64 .29' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23675d50' opacity='.12' filter='url(%23f)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+  --rust:#914e36;
+  padding:clamp(5px,1cqi,13px);
+  border:1px solid #b8a487;border-radius:2px;
+  background:var(--grain),#cdb792;
+}
+.demo-content[data-report=anti-polish-raw-aesthetic] {
+  --margin:clamp(21px,4.5cqi,60px);
+  padding:clamp(17px,3.3cqi,44px) clamp(12px,3.3cqi,44px) var(--margin) var(--margin);
+  background:radial-gradient(ellipse at center,#ae9e84 0 23%,#e1d7c5 25% 31%,transparent 36%) 2px 12px / clamp(12px,1.9cqi,23px) 53px repeat-y,
+    var(--grain),var(--surface);
+  box-shadow:1px 2px 2px #69584166;
+}
+.dash-workbench .demo-content>.workshop-heading {justify-items:start;gap:10px;padding:0 0 clamp(20px,3cqi,38px)}
+.workshop-heading>small {color:var(--text-2);font:600 13px/1.5 var(--font-mono);letter-spacing:.1em}
+.dash-workbench .demo-content>.workshop-heading h2 {
+  font:700 clamp(29px,5.7cqi,76px)/1.25 var(--font-display);
+  letter-spacing:.015em;margin:.03em 0 .13em;
+}
+.workshop-heading h2 em {display:inline-block;position:relative;margin-left:.12em;padding:0 .14em;font-style:normal;white-space:nowrap}
+.workshop-heading h2 em::before,.workshop-heading h2 em::after {
+  content:"";position:absolute;inset:4% -1% -1% -2%;
+  border:2px solid var(--rust);border-radius:52% 44% 49% 46%;transform:rotate(-7deg);
+}
+.workshop-heading h2 em::after {inset:7% -4% 1% 0;transform:rotate(-4deg);border-width:1px;border-left-color:transparent;opacity:.65}
+.workshop-heading .dash-toolbar select {background:var(--surface);border:0;border-bottom:1px dashed currentColor;font:inherit;min-height:34px}
+.workshop-opening {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4cqi,58px)}
+.workshop-log {min-width:0}
+.workshop-log .summary-workshop {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.summary-workshop h3 {font:600 17px/1.4 var(--font-display);margin:0}
+.summary-workshop strong {font:italic 700 clamp(38px,5.2cqi,66px)/1 Georgia,serif;letter-spacing:-.045em}
+.summary-workshop strong small {font:500 14px/1 var(--font-sans);margin-left:5px}
+.summary-workshop span {font:12px/1.55 var(--font-mono);color:var(--text-2)}
+.demo-content[data-report=anti-polish-raw-aesthetic] .dash-card {
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  padding:clamp(12px,1.7cqi,21px) 0;
+}
+.workshop-opening .dash-timeline .ec-trend {height:clamp(142px,16cqi,207px)}
+.demo-content[data-report=anti-polish-raw-aesthetic] .workshop-opening .dash-compare {
+  position:relative;padding:clamp(16px,2.4cqi,31px);
+  background:var(--grain),#f7edcb;
+  border-radius:1% 0 3% 0 / 1% 1% 1% 1%;
+  box-shadow:1px 3px 4px #59482d30;
+}
+.workshop-opening .dash-compare::before {
+  content:"";position:absolute;width:26%;height:17px;left:35%;top:-8px;
+  background:var(--grain),#c5a8799c;transform:rotate(-4deg);
+  clip-path:polygon(1% 0,99% 2%,97% 24%,100% 40%,97% 58%,100% 91%,0 100%,3% 70%,0 59%,3% 30%);
+}
+.workshop-swatches {display:grid;gap:2px}
+.workshop-swatches button {
+  --material:#a57558;display:grid;grid-template-columns:27px 1fr auto;gap:1px 10px;align-items:center;
+  min-height:48px;padding:5px 6px;text-align:left;color:var(--text-1);border:0;background:transparent;
+}
+.workshop-swatches button:hover,.workshop-swatches button[aria-pressed=true] {background:#e9dcc0}
+.workshop-swatches button[aria-pressed=true] {outline:1px dashed var(--text-1);outline-offset:-2px}
+.workshop-swatches i {grid-row:span 2;width:24px;height:24px;background:var(--grain),var(--material);border-radius:53% 44% 40% 34%;transform:rotate(-9deg)}
+.workshop-swatches button[data-group="1"] {--material:#65756b}
+.workshop-swatches button[data-group="2"] {--material:#a48953}
+.workshop-swatches button[data-group="1"] i {border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#dadaca88 3px 4px),repeating-linear-gradient(90deg,var(--material) 0 3px,#c5cfbc 3px 4px)}
+.workshop-swatches button[data-group="2"] i {border-radius:0;background:repeating-linear-gradient(12deg,#ccba98 0 4px,#e2d3b5 5px 6px);clip-path:polygon(0 4%,100% 0,95% 77%,74% 100%,2% 94%)}
+.workshop-swatches b {font:600 14px/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
+.workshop-stroke {grid-column:2 / -1;width:var(--length);height:5px;background:repeating-linear-gradient(125deg,var(--material) 0 2px,transparent 2px 3px);border-radius:20% 8% 3% 12%}
+.demo-content[data-report=anti-polish-raw-aesthetic] .analysis-grid>.dash-card {border-top:1px dashed var(--border)}
+.demo-content[data-report=anti-polish-raw-aesthetic] .dash-records th {background:#eae3d3;color:var(--text-1)}
+.demo-content[data-report=anti-polish-raw-aesthetic] :is(td:last-child,th:last-child) {text-align:right;font-variant-numeric:tabular-nums}
+.demo-content[data-report=anti-polish-raw-aesthetic] .period-picks button {background:transparent;color:var(--text-2);border:1px solid transparent}
+.demo-content[data-report=anti-polish-raw-aesthetic] .period-picks button[aria-pressed=true] {color:var(--rust);border-color:var(--rust);border-radius:49% 46% 43% 48%}
+@container (max-width:610px) {
+  .workshop-opening {grid-template-columns:minmax(0,1fr);gap:12px}
+  .workshop-heading .dash-toolbar select,.workshop-log .period-picks button {min-height:44px}
+}
