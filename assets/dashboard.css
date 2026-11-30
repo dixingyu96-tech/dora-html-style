@@ -76,6 +76,7 @@
 .dash-workbench :is(td,th):nth-child(-n+2) {text-align:left}
 .dash-records>.dash-jump {margin-top:10px}
 .dash-workbench[data-family="复古风格"] .dash-card h3,.dash-workbench[data-theme=editorial-serif] .dash-heading h2 {font-family:Georgia,"Songti SC",serif}
+.dash-workbench:is([data-theme=academic-paper],[data-theme=editorial-serif],[data-theme=swiss-grid],[data-theme=magazine-bold]) .dash-card {background:transparent;border-width:1px 0 0;border-radius:0}
 .dash-workbench:is([data-theme=academic-paper],[data-theme=editorial-serif],[data-theme=magazine-bold]) .dash-heading h2 {font-family:Georgia,"Songti SC",serif}
 .dash-workbench[data-family="大胆几何"] :is(.dash-card,.dash-kpi) {border:2px solid var(--border-strong);box-shadow:3px 3px var(--border-strong)}
 .dash-workbench[data-theme=sharp-mono] .dash-kpi:first-child,.dash-workbench[data-theme=neo-brutalism] .dash-kpi:first-child {background:var(--accent);color:var(--accent-ink)}

@@ -1,3 +1,19 @@
+#live-dashboard:has(> :is([data-report=catppuccin-latte],[data-report=arctic-cool],[data-report=cartesian],[data-report=signal])) {
+  padding:0; overflow:clip;
+}
+.demo-content:is([data-report=catppuccin-latte],[data-report=arctic-cool],[data-report=cartesian],[data-report=signal]) {
+  --gutter:clamp(16px,3.3cqi,46px);
+  --section-gap:clamp(15px,2.1cqi,28px);
+}
+.dash-workbench .demo-content:where([data-report=catppuccin-latte],[data-report=arctic-cool],[data-report=cartesian],[data-report=signal])>header {
+  padding:clamp(26px,4cqi,52px) var(--gutter) clamp(18px,2cqi,28px); overflow:hidden;
+}
+.demo-content:where([data-report=catppuccin-latte],[data-report=arctic-cool],[data-report=cartesian],[data-report=signal])>.dash-toolbar {
+  margin:0; padding:10px var(--gutter); background:var(--bg-soft);
+}
+.demo-content:where([data-report=catppuccin-latte],[data-report=arctic-cool],[data-report=cartesian],[data-report=signal])>.demo-column {
+  padding:var(--section-gap) var(--gutter) var(--gutter);
+}
 .latte-board,.budget-station,.pitch-opening,.measurement-plate,.signal-dispatch {
   display:grid; align-items:stretch; gap:var(--section-gap); min-width:0;
 }

@@ -1,3 +1,18 @@
+#live-dashboard:has(>.demo-content:is([data-report=rose-pine],[data-report=retro-tv],[data-report=vaporwave],[data-report=corporate-clean])) {
+  padding:0;overflow:clip;border:1px solid var(--border);border-radius:var(--radius-lg);
+}
+.demo-content:is([data-report=rose-pine],[data-report=retro-tv],[data-report=vaporwave],[data-report=corporate-clean]) {
+  --inset:clamp(16px,3cqi,42px);--section-gap:clamp(14px,2cqi,28px);--font-display:var(--font-sans);
+}
+.dash-workbench .demo-content:is([data-report=rose-pine],[data-report=retro-tv],[data-report=vaporwave],[data-report=corporate-clean])>header {
+  padding:clamp(24px,4cqi,56px) var(--inset) 16px;gap:10px;overflow:hidden;
+}
+.demo-content:is([data-report=rose-pine],[data-report=retro-tv],[data-report=vaporwave],[data-report=corporate-clean])>.dash-toolbar {
+  padding:10px var(--inset);margin:0;border-bottom:1px solid var(--border);background:var(--bg-soft);
+}
+.demo-content:is([data-report=rose-pine],[data-report=retro-tv],[data-report=vaporwave],[data-report=corporate-clean])>.demo-column {
+  padding:var(--section-gap) var(--inset) var(--inset);
+}
 :is(.summary-record,.summary-festival,.summary-broadcast) h3 {font-size:19px;margin:8px 0 4px}
 :is(.summary-profit,.summary-record,.summary-review,.summary-festival,.summary-broadcast) strong {
   display:block;font:680 clamp(32px,7vw,70px)/1.05 var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-.045em;

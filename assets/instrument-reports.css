@@ -1,6 +1,15 @@
 #live-dashboard:has(.library-shelf,.telemetry-bank,.practice-console,.print-ledger,.delivery-overview) {
   --inset:clamp(16px,3cqi,42px);padding:0;overflow:clip;
 }
+.demo-content:is([data-report=hud],[data-report=neumorphism],[data-report=brutalism])>header {
+  padding:clamp(24px,3.8cqi,50px) var(--inset) clamp(16px,2cqi,28px);margin:0;
+}
+.demo-content:is([data-report=hud],[data-report=neumorphism],[data-report=brutalism])>.dash-toolbar {
+  margin:0;padding:10px var(--inset);background:var(--bg-soft);
+}
+.demo-content:is([data-report=hud],[data-report=neumorphism],[data-report=brutalism])>.demo-column {
+  padding:clamp(16px,2cqi,28px) var(--inset) var(--inset);
+}
 .library-shelf,.telemetry-bank,.practice-console,.print-ledger,.delivery-overview {
   display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(14px,2cqi,26px);align-items:stretch;
 }
@@ -86,4 +95,5 @@
 .delivery-overview .summary-delivery :is(h3,p,span,small,strong) {color:white}
 @container(max-width:650px){
   .library-shelf,.telemetry-bank,.practice-console,.print-ledger,.delivery-overview {grid-template-columns:minmax(0,1fr)}
+  .dash-workbench .demo-content:is([data-report=hud],[data-report=neumorphism],[data-report=brutalism])>header h2 {text-wrap:balance}
 }
