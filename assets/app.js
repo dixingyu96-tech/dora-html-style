@@ -22,7 +22,7 @@ function themeTags(tags){
  return '<span class="theme-tags">'+labels.map(label=>'<span class="tag">'+label+'</span>').join(' ')+'</span>';
 }
 function card(th){
- return '<article class="tile"><a href="#/style/'+th.id+'">'+preview(th)+'<div class="tile-info"><div class="tile-title"><h3>'+th.name+'</h3><span class="slug">'+(th.english||th.id)+'</span></div><p>'+th.desc+'</p><div class="meta">'+themeTags(th.styleTags)+swatches(th)+'</div></div></a></article>';
+ return '<article class="tile"><a href="#/style/'+th.id+'">'+preview(th)+'<div class="tile-info"><div class="tile-title"><h3>'+th.name+'</h3></div><p>'+th.desc+'</p><div class="meta">'+themeTags(th.styleTags)+swatches(th)+'</div></div></a></article>';
 }
 function styleGuide(theme){
  const colors=palettes(theme).map(color=>`<span><i style="--swatch:${color}"></i>${color}</span>`).join('');
@@ -72,7 +72,7 @@ function updateList(){
   const query=search.value.trim().toLowerCase();
   const results=themes.filter(theme=>{
     const appearance=appearanceOf(theme);
-    const terms=[theme.name,theme.id,theme.english,...theme.styleTags,appearance,theme.use,theme.direction,theme.overview,theme.analysisScenario,dashboardCases[theme.id].title];
+    const terms=[theme.name,...(theme.aliases||[]),theme.id,theme.english,...theme.styleTags,appearance,theme.use,theme.direction,theme.overview,theme.analysisScenario,dashboardCases[theme.id].title];
     return (appearanceFilter==='全部'||appearanceFilter===appearance)&&(styleFilter==='全部'||theme.styleTags.includes(styleFilter))&&terms.join(' ').toLowerCase().includes(query);
   });
   main.querySelector('.total').textContent=results.length;
@@ -97,7 +97,7 @@ function render(){
     }
     const example=theme.former&&(theme.former.id===exampleId||theme.former.id===id)?theme.former:theme;
     document.title=theme.name+' · Style Atlas';
-    main.innerHTML=home+'<div class="detail-head"><div><h1>'+theme.name+'</h1><span class="slug">'+(theme.english||theme.id)+'</span> '+themeTags([appearanceOf(theme),...theme.styleTags,theme.use])+'<p>'+theme.desc+'</p></div><button class="btn primary" data-copy>'+icon('copy')+'复制提示词</button></div>'+styleGuide(theme)+
+    main.innerHTML=home+'<div class="detail-head"><div><h1>'+theme.name+'</h1>'+themeTags([appearanceOf(theme),...theme.styleTags,theme.use])+'<p>'+theme.desc+'</p></div><button class="btn primary" data-copy>'+icon('copy')+'复制提示词</button></div>'+styleGuide(theme)+
       '<section class="detail-module"><h2>业务示例</h2><div id="live-dashboard"></div></section><section class="detail-module"><h2>组件预览</h2><div id="theme-components"></div></section>';
     disposeDemo=Dashboard.mount(main.querySelector('#live-dashboard'),main.querySelector('#theme-components'),theme,example);
     window.scrollTo(0,0);
